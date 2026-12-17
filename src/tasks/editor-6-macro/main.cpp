@@ -1,4 +1,3 @@
-#include <charconv>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -34,13 +33,7 @@ int main() {
         }
         if (line.starts_with("left ") || line.starts_with("right ")) {
             const bool left = line.starts_with("left ");
-            const char* end = line.data() + line.size();
-            std::size_t count;
-            auto result = std::from_chars(line.data() + (left ? 5 : 6), end, count);
-            if (result.ec != std::errc{} || result.ptr != end || count > 1'000'000'000) {
-                std::cout << "INVALID\n";
-                continue;
-            }
+            const int count = std::stoi(line.substr(left ? 5 : 6));
             if (!groups.empty()) {
                 if (left) groups.back()->left(count);
                 else groups.back()->right(count);
@@ -70,10 +63,6 @@ int main() {
             groups.pop_back();
         } else {
             command = parse_command(line);
-            if (!command) {
-                std::cout << "INVALID\n";
-                continue;
-            }
         }
         if (groups.empty()) {
             history.apply(std::move(command));
