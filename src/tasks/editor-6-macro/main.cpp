@@ -1,3 +1,4 @@
+#include <charconv>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -31,12 +32,22 @@ int main() {
             std::cout << '[' << text << "]\n";
             continue;
         }
-        if (groups.empty() && line == "left") {
-            editor.left();
-            continue;
-        }
-        if (groups.empty() && line == "right") {
-            editor.right();
+        if (line.starts_with("left ") || line.starts_with("right ")) {
+            const bool left = line.starts_with("left ");
+            const char* end = line.data() + line.size();
+            std::size_t count;
+            auto result = std::from_chars(line.data() + (left ? 5 : 6), end, count);
+            if (result.ec != std::errc{} || result.ptr != end || count > 1'000'000'000) {
+                std::cout << "INVALID\n";
+                continue;
+            }
+            if (!groups.empty()) {
+                if (left) groups.back()->left(count);
+                else groups.back()->right(count);
+                continue;
+            }
+            if (left) editor.left(count);
+            else editor.right(count);
             continue;
         }
         if (line == "undo") {
@@ -57,10 +68,6 @@ int main() {
         } else if (line == "end" && !groups.empty()) {
             command = std::move(groups.back());
             groups.pop_back();
-        } else if (line == "left") {
-            command = std::make_unique<Left>();
-        } else if (line == "right") {
-            command = std::make_unique<Right>();
         } else {
             command = parse_command(line);
             if (!command) {
