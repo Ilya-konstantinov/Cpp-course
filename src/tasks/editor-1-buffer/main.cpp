@@ -30,8 +30,14 @@ int main() {
             else editor.right(count);
             continue;
         }
-        if (line == "backspace") {
-            editor.backspace();
+        if (line.starts_with("delete ")) {
+            const char* first = line.data() + 7;
+            const char* end = line.data() + line.size();
+            if (first != end && *first == '+') ++first;
+            int count;
+            auto result = std::from_chars(first, end, count);
+            if (result.ec != std::errc{} || result.ptr != end) continue;
+            editor.erase(count);
         } else if (line.starts_with("type ")) {
             editor.type(line.substr(5));
         }

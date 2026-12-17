@@ -94,8 +94,6 @@ int main() {
             command = std::make_unique<Cut>(clipboard);
         } else if (line == "paste") {
             command = std::make_unique<Paste>(clipboard);
-        } else if (line == "delete") {
-            command = std::make_unique<Delete>();
         } else {
             command = parse_command(line);
             if (!command) {
