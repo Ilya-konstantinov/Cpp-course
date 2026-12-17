@@ -1,54 +1,61 @@
 #include <iostream>
 #include <memory>
-#include <sstream>
 #include <string>
 #include <utility>
+#include <vector>
 #include "func.h"
 
 class AppendBang final : public Command {
+    Type insert{"!"};
+
 public:
     void execute(Editor& editor) override {
-        editor.insert(editor.text().size(), "!");
+        insert.execute(editor);
     }
+
     void undo(Editor& editor) override {
-        editor.erase(editor.text().size() - 1, 1);
+        insert.undo(editor);
     }
 };
 
 int main() {
+    std::ios::sync_with_stdio(false);
     Editor editor;
     History history(editor);
-    std::string line;
-    while (std::getline(std::cin, line)) {
-        std::istringstream input(line);
-        std::string op;
-        input >> op;
-        if (op == "show") {
-            std::cout << '[' << editor.text() << "]\n";
+
+    for (std::string line; std::getline(std::cin, line);) {
+        if (line == "show") {
+            std::string text = editor.text();
+            text.insert(editor.cursor(), 1, '|');
+            std::cout << '[' << text << "]\n";
             continue;
         }
-        if (op == "undo") {
+        if (line == "left") {
+            editor.left();
+            continue;
+        }
+        if (line == "right") {
+            editor.right();
+            continue;
+        }
+        if (line == "undo") {
             history.undo();
             continue;
         }
-        if (op == "redo") {
+        if (line == "redo") {
             history.redo();
             continue;
         }
+
         std::unique_ptr<Command> command;
-        if (op == "insert") {
-            std::size_t pos;
-            input >> pos;
-            input.get();
-            std::string value;
-            std::getline(input, value);
-            command = std::make_unique<Insert>(pos, value);
-        } else if (op == "erase") {
-            std::size_t pos, count;
-            input >> pos >> count;
-            command = std::make_unique<Erase>(pos, count);
-        } else {
+        if (line == "bang") {
             command = std::make_unique<AppendBang>();
+        } else if (line == "backspace") {
+            command = std::make_unique<Backspace>();
+        } else if (line.starts_with("type ")) {
+            command = std::make_unique<Type>(line.substr(5));
+        } else {
+            continue;
         }
         history.apply(std::move(command));
     }

@@ -1,30 +1,33 @@
 #include <iostream>
-#include <sstream>
+#include <memory>
 #include <string>
+#include <utility>
+#include <vector>
 #include "func.h"
 
 int main() {
+    std::ios::sync_with_stdio(false);
     Editor editor;
-    std::string line;
-    while (std::getline(std::cin, line)) {
-        std::istringstream input(line);
-        std::string op;
-        input >> op;
-        if (op == "show") {
-            std::cout << '[' << editor.text() << "]\n";
+
+    for (std::string line; std::getline(std::cin, line);) {
+        if (line == "show") {
+            std::string text = editor.text();
+            text.insert(editor.cursor(), 1, '|');
+            std::cout << '[' << text << "]\n";
             continue;
         }
-        if (op == "insert") {
-            std::size_t pos;
-            input >> pos;
-            input.get();
-            std::string value;
-            std::getline(input, value);
-            editor.insert(pos, value);
-        } else if (op == "erase") {
-            std::size_t pos, count;
-            input >> pos >> count;
-            std::cout << '[' << editor.erase(pos, count) << "]\n";
+        if (line == "left") {
+            editor.left();
+            continue;
+        }
+        if (line == "right") {
+            editor.right();
+            continue;
+        }
+        if (line == "backspace") {
+            editor.backspace();
+        } else if (line.starts_with("type ")) {
+            editor.type(line.substr(5));
         }
     }
 }

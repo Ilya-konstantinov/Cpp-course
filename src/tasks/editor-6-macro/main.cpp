@@ -1,28 +1,42 @@
 #include <iostream>
 #include <memory>
 #include <string>
-#include <vector>
 #include <utility>
+#include <vector>
 #include "func.h"
 
 class AppendBang final : public Command {
+    Type insert{"!"};
+
 public:
     void execute(Editor& editor) override {
-        editor.insert(editor.text().size(), "!");
+        insert.execute(editor);
     }
+
     void undo(Editor& editor) override {
-        editor.erase(editor.text().size() - 1, 1);
+        insert.undo(editor);
     }
 };
 
 int main() {
+    std::ios::sync_with_stdio(false);
     Editor editor;
     History history(editor);
     std::vector<std::unique_ptr<Macro>> groups;
-    std::string line;
-    while (std::getline(std::cin, line)) {
+
+    for (std::string line; std::getline(std::cin, line);) {
         if (line == "show") {
-            std::cout << '[' << editor.text() << "]\n";
+            std::string text = editor.text();
+            text.insert(editor.cursor(), 1, '|');
+            std::cout << '[' << text << "]\n";
+            continue;
+        }
+        if (groups.empty() && line == "left") {
+            editor.left();
+            continue;
+        }
+        if (groups.empty() && line == "right") {
+            editor.right();
             continue;
         }
         if (line == "undo") {
@@ -33,16 +47,20 @@ int main() {
             history.redo();
             continue;
         }
+
         std::unique_ptr<Command> command;
-        if (line == "begin") {
+        if (line == "bang") {
+            command = std::make_unique<AppendBang>();
+        } else if (line == "begin") {
             groups.push_back(std::make_unique<Macro>());
             continue;
-        }
-        if (line == "end") {
+        } else if (line == "end" && !groups.empty()) {
             command = std::move(groups.back());
             groups.pop_back();
-        } else if (line == "bang") {
-            command = std::make_unique<AppendBang>();
+        } else if (line == "left") {
+            command = std::make_unique<Left>();
+        } else if (line == "right") {
+            command = std::make_unique<Right>();
         } else {
             command = parse_command(line);
             if (!command) {
