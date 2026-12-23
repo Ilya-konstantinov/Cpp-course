@@ -41,6 +41,9 @@
 | [n log сортировки](https://official.contest.yandex.ru/contest/99315/enter) | 29.09.2026 |
 | [Большие числа и классы](https://official.contest.yandex.ru/contest/100804/enter) | 11.10.2026 |
 | [Подготовка к КР](https://official.contest.yandex.ru/contest/100839/enter) |  |
+| [Инкапсуляция](https://official.contest.yandex.ru/contest/100839/enter) | 29.11.2026 |
+| [Наследование](https://int.contest.yandex.ru/contest/104270/) | 06.12.2026 |
+| [Полиморфизм](https://int.contest.yandex.ru/contest/105941/) | 31.12.2026 |
 
 **Время дедлайна каждый раз: 4:00 воскресенья**
 
