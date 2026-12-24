@@ -1,0 +1,25 @@
+24
+Melbourne -37.8497 144.9680
+Shanghai 31.3389 121.2197
+Suzuka 34.8431 136.5410
+Sakhir 26.0325 50.5106
+Jeddah 21.6319 39.1044
+Miami 25.9581 -80.2389
+Montreal 45.5000 -73.5228
+Monaco 43.7347 7.4206
+Barcelona 41.5700 2.2611
+Spielberg 47.2197 14.7647
+Silverstone 52.0786 -1.0169
+Spa-Francorchamps 50.4372 5.9714
+Budapest 47.5789 19.2486
+Zandvoort 52.3888 4.5409
+Monza 45.6156 9.2811
+Madrid 40.4650 -3.6150
+Baku 40.3725 49.8533
+Singapore 1.2914 103.8640
+Austin 30.1328 -97.6411
+Mexico_City 19.4042 -99.0907
+Sao_Paulo -23.7036 -46.6997
+Las_Vegas 36.1147 -115.1728
+Doha 25.4900 51.4542
+Abu_Dhabi 24.4672 54.6031
